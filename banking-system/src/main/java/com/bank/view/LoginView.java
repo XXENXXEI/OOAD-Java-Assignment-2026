@@ -30,6 +30,8 @@ public class LoginView extends Application {
         PasswordField passwordField = new PasswordField();
         passwordField.setPromptText("Password");
         Button loginButton = new Button("Log in");
+        Button registerButton = new Button("Register");
+        registerButton.setOnAction(e -> new RegisterView().show());
 
         loginButton.setOnAction(e -> {
             try {
@@ -40,11 +42,11 @@ public class LoginView extends Application {
             }
         });
 
-        VBox layout = new VBox(10, title, emailField, passwordField, loginButton);
+        VBox layout = new VBox(10, title, emailField, passwordField, loginButton, registerButton);
         layout.setPadding(new Insets(20));
         layout.setAlignment(Pos.CENTER);
 
-        stage.setScene(new Scene(layout, 320, 250));
+        stage.setScene(new Scene(layout, 320, 300));
         stage.setTitle("Banking System");
         stage.show();
     }
