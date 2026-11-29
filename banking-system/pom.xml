@@ -40,10 +40,10 @@
         <artifactId>javafx-maven-plugin</artifactId>
         <version>0.0.8</version>
         <configuration>
-          <mainClass>com.bank.view.HelloApp</mainClass>
+          <mainClass>com.bank.view.LoginView</mainClass>
         </configuration>
       </plugin>
     </plugins>
   </build>
-  
+
 </project>
