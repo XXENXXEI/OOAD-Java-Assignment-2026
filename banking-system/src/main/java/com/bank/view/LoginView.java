@@ -36,7 +36,8 @@ public class LoginView extends Application {
         loginButton.setOnAction(e -> {
             try {
                 Customer c = controller.login(emailField.getText(), passwordField.getText());
-                showMessage(Alert.AlertType.INFORMATION, "Welcome, " + c.getName());
+                new DashboardView().show(c);
+                stage.close();
             } catch (IllegalArgumentException ex) {
                 showMessage(Alert.AlertType.ERROR, ex.getMessage());
             }

@@ -1,5 +1,9 @@
 package com.bank.controller;
 
+import java.util.List;
+
+import java.util.List;
+
 import com.bank.dao.AccountDAO;
 import com.bank.model.Account;
 import com.bank.model.ChequeAccount;
@@ -74,5 +78,9 @@ public class AccountController {
                 accountDAO.updateBalance(a);
             }
         }
+    }
+
+      public List<Account> getAccounts(Customer customer) {
+        return accountDAO.findByCustomer(customer);
     }
 }
