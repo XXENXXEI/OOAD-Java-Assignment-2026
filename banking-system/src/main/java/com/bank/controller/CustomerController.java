@@ -2,6 +2,7 @@ package com.bank.controller;
 
 import com.bank.dao.CustomerDAO;
 import com.bank.model.Customer;
+import com.bank.util.PasswordHash;
 
 public class CustomerController {
 
@@ -9,8 +10,7 @@ public class CustomerController {
 
     // will chech the input, then creates and saves a customer
     // if something is wrong, will give an error with a message on the screen
-    public Customer register(String name, String dateOfBirth, String email,
-                             String phone, String address, String password) {
+    public Customer register(String name, String dateOfBirth, String email, String phone, String address, String password) {
 
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Name is required");
@@ -25,7 +25,7 @@ public class CustomerController {
             throw new IllegalArgumentException("That email is already registered");
         }
 
-        Customer customer = new Customer(name, dateOfBirth, email, phone, address, password);
+        Customer customer = new Customer(name, dateOfBirth, email, phone, address, PasswordHash.hash(password));
         customerDAO.save(customer);
         return customer;
     }
@@ -38,7 +38,7 @@ public class CustomerController {
 
         Customer customer = customerDAO.findByEmail(email);
 
-        if (customer == null || !customer.getPassword().equals(password)) {
+        if (customer == null|| !customer.getPassword().equals(PasswordHash.hash(password))) {
             throw new IllegalArgumentException("Wrong email or password");
         }
         return customer;

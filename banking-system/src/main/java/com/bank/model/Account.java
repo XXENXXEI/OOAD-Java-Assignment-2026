@@ -7,7 +7,7 @@ public abstract class Account {
     private String bankBranch;
     private Customer owner;
 
-    // Constructor: an account must have an owner
+    // constructor, an account must have an owner
     public Account(String accountNumber, String bankBranch,
                    Customer owner, double openingDeposit) {
         if (owner == null) {
@@ -20,25 +20,25 @@ public abstract class Account {
         owner.addAccount(this);   // adds this account to the customer's list
     }
 
-    // Deposit money (same for all account types)
+    // deposit money (same for all account types)
     public void deposit(double amount) {
         if (amount > 0) {
             balance = balance + amount;
         }
     }
 
-    // Overloading: same method name, different parameters
+    // overloading, there is the same method name with different parameters
     public void deposit(double amount, String description) {
         deposit(amount);
         System.out.println("Deposit: " + description);
     }
 
-    // Abstract: every child class must write its own version
+    // abstract, every child class must write its own version
     public abstract boolean withdraw(double amount);
 
     public double getBalance() { return balance; }
 
-    // Child classes use this to change the balance
+    // child classes use this to change the balance
     protected void setBalance(double newBalance) {
         balance = newBalance;
     }

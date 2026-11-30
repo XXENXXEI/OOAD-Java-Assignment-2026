@@ -5,16 +5,14 @@ public class InvestmentAccount extends Account implements InterestCalc {
     private double interestRate = 0.05;
     private double minimumOpeningDeposit = 500.00;
 
-    public InvestmentAccount(String accountNumber, String bankBranch,
-                             Customer owner, double openingDeposit) {
+    public InvestmentAccount(String accountNumber, String bankBranch, Customer owner, double openingDeposit) {
         super(accountNumber, bankBranch, owner, checkDeposit(openingDeposit));
     }
 
     // refuses deposits under P500
     private static double checkDeposit(double openingDeposit) {
         if (openingDeposit < 500.00) {
-            throw new IllegalArgumentException(
-                "Investment account needs at least P500 to open");
+            throw new IllegalArgumentException( "Investment account needs at least P500 to open");
         }
         return openingDeposit;
     }
