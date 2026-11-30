@@ -14,6 +14,9 @@ import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
+import javafx.scene.control.Alert;
+import javafx.scene.control.TextInputDialog;
+import javafx.scene.layout.HBox;
 
 public class DashboardView {
 
@@ -47,13 +50,43 @@ public class DashboardView {
 
         // the controller will supply the data, the view only shows it
         table.setItems(FXCollections.observableArrayList(controller.getAccounts(customer)));
-        Button openButton = new Button("Open account");
-        openButton.setOnAction(e -> new OpenAccountView().show(customer, () ->
-        table.setItems(FXCollections.observableArrayList(
-            controller.getAccounts(customer)))));
+        Runnable refresh = () -> table.setItems(FXCollections.observableArrayList(
+                controller.getAccounts(customer)));
 
-        VBox layout = new VBox(10, title, table, openButton);
-        layout.setPadding(new Insets(20));
+        Button openButton = new Button("Open account");
+        openButton.setOnAction(e -> new OpenAccountView().show(customer, refresh));
+
+        Button depositButton = new Button("Deposit");
+        depositButton.setOnAction(e -> {
+            Account selected = table.getSelectionModel().getSelectedItem();
+            if (selected == null) {
+                new Alert(Alert.AlertType.ERROR, "Select an account first").showAndWait();
+                return;
+            }
+            TextInputDialog dialog = new TextInputDialog();
+            dialog.setHeaderText("Deposit into " + selected.getAccountNumber());
+            dialog.setContentText("Amount:");
+            dialog.showAndWait().ifPresent(text -> {
+                try {
+                    controller.deposit(customer, selected.getAccountNumber(),
+                                       Double.parseDouble(text));
+                    refresh.run();
+                } catch (NumberFormatException ex) {
+                    new Alert(Alert.AlertType.ERROR, "Amount must be a number").showAndWait();
+                } catch (IllegalArgumentException ex) {
+                    new Alert(Alert.AlertType.ERROR, ex.getMessage()).showAndWait();
+                }
+            });
+        });
+
+        Button interestButton = new Button("Pay interest");
+        interestButton.setOnAction(e -> {
+            controller.payInterest(customer);
+            refresh.run();
+        });
+
+        HBox buttons = new HBox(10, openButton, depositButton, interestButton);
+        VBox layout = new VBox(10, title, table, buttons);
 
         stage.setScene(new Scene(layout, 480, 350));
         stage.setTitle("Dashboard");
