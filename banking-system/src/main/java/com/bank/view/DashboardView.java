@@ -13,6 +13,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.control.Button;
 
 public class DashboardView {
 
@@ -46,8 +47,12 @@ public class DashboardView {
 
         // the controller will supply the data, the view only shows it
         table.setItems(FXCollections.observableArrayList(controller.getAccounts(customer)));
+        Button openButton = new Button("Open account");
+        openButton.setOnAction(e -> new OpenAccountView().show(customer, () ->
+        table.setItems(FXCollections.observableArrayList(
+            controller.getAccounts(customer)))));
 
-        VBox layout = new VBox(10, title, table);
+        VBox layout = new VBox(10, title, table, openButton);
         layout.setPadding(new Insets(20));
 
         stage.setScene(new Scene(layout, 480, 350));
