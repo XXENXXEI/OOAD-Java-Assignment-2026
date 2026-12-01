@@ -15,19 +15,23 @@ import java.sql.PreparedStatement;
 
 public class AccountDAO {
 
-    // Saves a new account into the accounts table
+    // will save a new account into the accounts table
     public void save(Account account) {
         String type;
         String employerName = null;
         String employerAccountNumber = null;
         String employerAddress = null;
 
-        // Work out which kind of account this is
+        // work out which kind of account this is
         if (account instanceof SavingsAccount) {
             type = "SAVINGS";
-        } else if (account instanceof InvestmentAccount) {
+        } 
+        
+        else if (account instanceof InvestmentAccount) {
             type = "INVESTMENT";
-        } else {
+        } 
+        
+        else {
             type = "CHEQUE";
             ChequeAccount cheque = (ChequeAccount) account;
             employerName = cheque.getEmployerName();
@@ -35,7 +39,7 @@ public class AccountDAO {
             employerAddress = cheque.getEmployerAddress();
         }
 
-        // The (SELECT ...) finds the owner's id using their email
+        // select will find the owner's id using their email
         String sql = "INSERT INTO accounts "
                    + "(account_number, customer_id, account_type, balance, bank_branch, "
                    + "employer_name, employer_account_number, employer_address) "
@@ -62,7 +66,7 @@ public class AccountDAO {
         }
     }
 
-        // Writes the account's current balance back to the database
+        // will wrrite the account's current balance back to the database
     public void updateBalance(Account account) {
         String sql = "UPDATE accounts SET balance = ? WHERE account_number = ?";
 
